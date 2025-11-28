@@ -1,0 +1,24 @@
+{
+    "name": "PostgreSQL + Jupyter Codespace",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app", 
+    // VS Code will connect to the 'app' container
+    "workspaceFolder": "/workspaces/codespace-postgres",
+    "forwardPorts": [
+      5432,
+      8888
+    ], 
+    // Automatically forward PostgreSQL and Jupyter ports
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-python.python",
+          "ms-toolsai.jupyter",
+          "ms-azuretools.vscode-docker"
+        ]
+      }
+    },
+    // Optional: Run a command after the environment is created
+    "postCreateCommand": "echo 'Codespace is ready. Run your notebooks!'",
+    "remoteUser": "root" // Use 'root' to simplify setup for this example
+  }

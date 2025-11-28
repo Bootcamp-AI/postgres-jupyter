@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # The main application/development container (Jupyter Lab)
+  app:
+    build:
+      context: . # Build using the Dockerfile in the current directory
+      dockerfile: Dockerfile
+    # Specify this as the primary service to connect VS Code to
+    container_name: jupyter_codespace
+    ports:
+      - "8888:8888" # Default port for Jupyter Lab
+    volumes:
+      - ..:/workspaces/codespace-postgres:cached # Mount the workspace
+    depends_on:
+      - db
+    environment:
+      # Pass database connection info as environment variables to the app container
+      POSTGRES_HOST: db
+      POSTGRES_DB: my_codespace_db
+      POSTGRES_USER: codespace_user
+      POSTGRES_PASSWORD: a_secure_password
+
+  # The PostgreSQL Database container
+  db:
+    image: postgres:latest
+    container_name: postgres_db
+    restart: unless_stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      # Database configuration variables (used by the postgres image)
+      POSTGRES_DB: my_codespace_db
+      POSTGRES_USER: codespace_user
+      POSTGRES_PASSWORD: a_secure_password
+    ports:
+      # Expose the PostgreSQL port to the host
+      - "5432:5432"
+
+volumes:
+  postgres_data:
